@@ -1,0 +1,17 @@
+<div style="margin-inline: 40px; margin-block: 40px">
+  <form [formGroup]="parentForm">
+    <mat-form-field appearance="outline" style="margin-right: 16px">
+      <mat-label>Name</mat-label>
+      <input type="text" placeholder="Name" matInput formControlName="name" />
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Description</mat-label>
+      <input type="text" placeholder="Description" matInput formControlName="description" />
+    </mat-form-field>
+    <app-child formGroupName="addressType" />
+  </form>
+</div>
+
+<pre
+  style="margin-top: 200px; margin-left: 40px"
+><div>Parent form</div>{{ parentForm.value | json }}</pre>

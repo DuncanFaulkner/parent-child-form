@@ -1,0 +1,16 @@
+<div>
+  <form [formGroup]="childForm">
+    <mat-form-field appearance="outline">
+      <mat-label>Address Type</mat-label>
+      <mat-select formControlName="value">
+        @for (address of addressTypes; track address.value) {
+        <mat-option [value]="address.value">{{ address.viewValue }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field style="margin-left: 16px" appearance="outline">
+      <mat-label>Postcode</mat-label>
+      <input type="text" formControlName="postcode" matInput placeholder="postcode" />
+    </mat-form-field>
+  </form>
+</div>
